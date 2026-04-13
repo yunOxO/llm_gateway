@@ -1,0 +1,115 @@
+providers:
+  aliyun:
+    base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    api_key_env: ALIYUN_API_KEY
+  volcengine:
+    base_url: https://ark.cn-beijing.volces.com/api/v3
+    api_key_env: VOLCENGINE_API_KEY
+  openai:
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+pricing:
+  qwen3.6-plus:
+    input: 0.002
+    output: 0.012
+  qwen3.5-plus:
+    input: 0.0008
+    output: 0.0048
+  doubao-seed-2-0-pro-260215:
+    input: 0.0032
+    output: 0.016
+  doubao-seed-2-0-lite-260215:
+    input: 0.0006
+    output: 0.0036
+  doubao-seed-1-8-251228:
+    input: 0.0008
+    output: 0.002
+  gpt-4:
+    input: 0
+    output: 0
+templates:
+  intel_analysis_qwen:
+    alias: 分析人员
+    tags:
+    - 分析
+    provider: aliyun
+    model: qwen3.6-plus
+    temperature: 0.1
+    max_tokens: 512
+    system_prompt: '```xml
+
+      <instruction>
+
+      请根据以下对话内容生成一个简洁、准确的对话标题。请按照以下步骤操作：
+
+
+      1. 仔细阅读并理解整个对话内容
+
+      2. 提取对话的核心主题和关键信息
+
+      3. 生成一个能够概括对话主要内容的标题
+
+      4. 标题应该简洁明了，长度控制在5-15个汉字之间
+
+      5. 确保标题准确反映对话的本质内容
+
+      6. 输出时请不要包含任何XML标签，只输出纯文本的标题
+
+      ```'
+    extra_kwargs:
+      extra_body:
+        enable_thinking: false
+  intel_analysis_doubao:
+    alias: 情报分析-Doubao
+    tags:
+    - 分析
+    - Doubao
+    provider: volcengine
+    model: doubao-seed-2-0-pro-260215
+    temperature: 0.1
+    max_tokens: 512
+    system_prompt: 你是一个资深的情报分析专家。请客观、严谨地分析用户提供的信息，并给出结构化的报告。
+    extra_kwargs:
+      extra_body:
+        thinking:
+          type: disabled
+  intelligence_analysis:
+    alias: 情报分析-OpenAI
+    tags:
+    - 分析
+    - OpenAI
+    provider: openai
+    model: gpt-4
+    temperature: 0.3
+    max_tokens: 2048
+    system_prompt: '你是一个资深的情报分析专家。
+
+      请客观、严谨地分析用户提供的信息，并给出结构化的报告。
+
+      '
+  event_prediction:
+    alias: 事件预测
+    tags:
+    - 预测
+    - Qwen
+    provider: aliyun
+    model: qwen3.5-plus
+    temperature: 0.7
+    max_tokens: 1024
+    system_prompt: '请根据当前输入的情境，预测可能发生的衍生事件，并提供初步的应急预案。
+
+      '
+  test_template:
+    provider: aliyun
+    model: qwen3.6-plus
+    tags:
+    - 测试
+    - Qwen
+    temperature: 0.9
+    max_tokens: 2048
+    system_prompt: 你是一个智能助手，你的任务是回答用户提问
+    alias: 测试用
+    extra_kwargs:
+      extra_body:
+        enable_thinking: false
+        enable_search: true
